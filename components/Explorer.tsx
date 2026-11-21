@@ -10,6 +10,12 @@ import { RequestPackage } from "./RequestPackage";
 
 type SP = Record<string, string | string[] | undefined>;
 
+const queryString = (sp: SP) => {
+  const u = new URLSearchParams();
+  for (const [k, v] of Object.entries(sp)) for (const x of Array.isArray(v) ? v : v != null ? [v] : []) u.append(k, x);
+  return u.toString();
+};
+
 export function Explorer({ searchParams, lockedCategory, basePath }: { searchParams: SP; lockedCategory?: string; basePath: string }) {
   const catalog = getCatalog();
   const f: Filters = parseFilters(searchParams);
@@ -24,6 +30,7 @@ export function Explorer({ searchParams, lockedCategory, basePath }: { searchPar
 
   const bar = (
     <FilterBar
+      query={queryString(searchParams)}
       lockedCategory={lockedCategory}
       sort={f.sort}
       categories={[...r.facets.cat].sort((a, b) => b[1] - a[1]).map(([value, count]) => ({ value, count, label: catName.get(value) ?? value }))}

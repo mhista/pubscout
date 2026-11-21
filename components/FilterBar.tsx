@@ -1,17 +1,19 @@
 "use client";
 
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useRef, useState, useTransition } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { SORTS } from "@/lib/query";
 
 type Opt = { value: string; label: string; count?: number };
-type Props = { categories: Opt[]; platforms: Opt[]; worksWith: Opt[]; lockedCategory?: string; sort: string };
+// `query` is the current URL query, passed from the server. (useSearchParams would force the
+// unfiltered category/explore pages to render per request instead of being cached.)
+type Props = { categories: Opt[]; platforms: Opt[]; worksWith: Opt[]; lockedCategory?: string; sort: string; query: string };
 
 /** Filters as a row of compact menus above the results. Every change is written to the URL. */
-export function FilterBar({ categories, platforms, worksWith, lockedCategory, sort }: Props) {
+export function FilterBar({ categories, platforms, worksWith, lockedCategory, sort, query }: Props) {
   const router = useRouter();
   const path = usePathname();
-  const sp = useSearchParams();
+  const sp = useMemo(() => new URLSearchParams(query), [query]);
   const [pending, start] = useTransition();
 
   const getList = (k: string) => (sp.get(k) ?? "").split(",").filter(Boolean);
