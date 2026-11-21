@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import { NAV, SITE } from "@/lib/site";
 import { ShortlistCount } from "./shortlist";
 import { SearchButton } from "./CommandPalette";

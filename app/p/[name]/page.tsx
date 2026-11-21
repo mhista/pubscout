@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { notFound } from "next/navigation";
 import { categoryName, getCatalog, getPackage } from "@/lib/catalog";
 import type { Pkg, SubScore } from "@/lib/types";

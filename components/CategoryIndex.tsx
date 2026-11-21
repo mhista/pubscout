@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import { getCatalog } from "@/lib/catalog";
 import { grouped } from "@/lib/taxonomy";
 import { compact } from "@/lib/format";

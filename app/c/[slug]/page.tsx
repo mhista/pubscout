@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { notFound } from "next/navigation";
 import { getCatalog, getCategory } from "@/lib/catalog";
 import { JsonLd, abs, breadcrumbs, clip, hasParams, ogImage, pageMeta, year } from "@/lib/seo";

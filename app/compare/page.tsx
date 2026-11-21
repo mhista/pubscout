@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { clip, comparePath, ogImage, pageMeta } from "@/lib/seo";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { categoryName, getCatalog, getPackage } from "@/lib/catalog";
 import type { Pkg } from "@/lib/types";
 import { KIND_LABELS, PLATFORMS, SUB_LABELS, ago, compact, pubUrl, tone, toneText } from "@/lib/format";

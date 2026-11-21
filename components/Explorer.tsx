@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import { getCatalog, getPackage } from "@/lib/catalog";
 import { CATEGORY_INDEX } from "@/lib/taxonomy";
 import { PLATFORMS } from "@/lib/format";
@@ -74,9 +74,9 @@ export function Explorer({ searchParams, lockedCategory, basePath }: { searchPar
 
       {r.pages > 1 && (
         <nav className="mt-8 flex items-center justify-between text-sm" aria-label="Pages">
-          {r.page > 1 ? <Link className="btn-line" href={linkFor(r.page - 1)}>Previous</Link> : <span />}
+          {r.page > 1 ? <Link className="btn-line" rel="prev nofollow" href={linkFor(r.page - 1)}>Previous</Link> : <span />}
           <span className="text-body">Page {r.page} of {r.pages}</span>
-          {r.page < r.pages ? <Link className="btn-line" href={linkFor(r.page + 1)}>Next</Link> : <span />}
+          {r.page < r.pages ? <Link className="btn-line" rel="next nofollow" href={linkFor(r.page + 1)}>Next</Link> : <span />}
         </nav>
       )}
     </section>

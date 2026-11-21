@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { SUB_LABELS } from "@/lib/format";
 import { SupportBlurb } from "@/components/SupportButton";
 

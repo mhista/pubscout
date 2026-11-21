@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import type { Pkg } from "@/lib/types";
 import { ago, compact } from "@/lib/format";
 import { categoryName } from "@/lib/catalog";

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import type { Pkg } from "@/lib/types";
 import { HealthNumber, PkgName } from "./ui";
 

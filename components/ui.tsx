@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import type { Flag, Pkg, SubScore } from "@/lib/types";
 import { BADGE_LABELS, PLATFORMS, SUB_LABELS, tone, toneBg, toneText } from "@/lib/format";
 
